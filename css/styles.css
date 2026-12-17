@@ -197,7 +197,6 @@ h2 em { color: var(--rose); white-space: nowrap; }
   color: var(--glow);
   background: linear-gradient(180deg, var(--night) 0%, var(--indigo) 60%, var(--plum) 100%);
 }
-.menu .kicker { color: var(--peach); }
 .menu h2 em { color: var(--apricot); }
 .board { list-style: none; margin: 1.5em 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 0 56px; }
 .board li { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 22px 0; border-bottom: 1px solid rgba(255, 230, 196, .16); }
