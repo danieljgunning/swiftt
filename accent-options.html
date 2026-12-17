@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Swiftt · Italic accent options</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&family=Instrument+Serif:ital@1&family=Fraunces:ital,opsz,wght,SOFT@1,9..144,300..700,0..100&family=DM+Serif+Display:ital@1&family=Lora:ital,wght@1,400..700&family=Playfair+Display:ital,wght@1,400..800&display=swap" rel="stylesheet">
+  <style>
+    /* Mockup page only: compares italic accent fonts for the Swiftt site.
+       Bricolage Grotesque stays for everything else; only the italic changes. */
+    :root {
+      --night: #1b1d38; --indigo: #2a2b52; --plum: #5c4878; --rose: #b0667f;
+      --coral: #e9876b; --peach: #f2a47e; --apricot: #ffc17f; --glow: #ffe6c4;
+      --blush: #fbf1ea; --ink: #221f3f; --muted: #7a6a80;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #efe2d8; color: var(--ink); font-family: "Bricolage Grotesque", system-ui, sans-serif; }
+    .intro { max-width: 1180px; margin: 0 auto; padding: 56px 24px 8px; }
+    .intro h1 { font-weight: 800; font-size: 1.6rem; text-transform: uppercase; margin: 0 0 8px; letter-spacing: -.02em; }
+    .intro p { margin: 0; color: var(--muted); max-width: 46em; }
+
+    .opt { max-width: 1180px; margin: 36px auto; padding: 0 24px; }
+    .opt-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; margin-bottom: 6px; }
+    .opt-head h2 { margin: 0; font-size: 1.05rem; font-weight: 700; }
+    .opt-head .tag { font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; padding: 3px 10px; border-radius: 99px; background: var(--ink); color: var(--glow); }
+    .opt-note { margin: 0 0 14px; color: var(--muted); font-size: .92rem; max-width: 60em; }
+
+    .sheet { display: grid; grid-template-columns: 1.05fr 1fr; border-radius: 24px; overflow: hidden; box-shadow: 0 30px 60px -40px rgba(92, 72, 120, .7); }
+    .hero {
+      padding: 40px 40px 44px; color: var(--glow);
+      background: linear-gradient(180deg, #171a33 0%, var(--indigo) 30%, var(--plum) 60%, var(--rose) 85%, #ee8c66 100%);
+    }
+    .h1 { margin: 0; font-weight: 800; text-transform: uppercase; letter-spacing: -.02em; line-height: 1; font-size: clamp(2.4rem, 4.8vw, 3.8rem); }
+    .h1 em { color: var(--apricot); }
+    .page { background: var(--blush); padding: 32px 36px; display: flex; flex-direction: column; gap: 16px; justify-content: center; }
+    .label { margin: 0; color: var(--coral); }
+    .h2 { margin: 0; font-weight: 800; text-transform: uppercase; letter-spacing: -.02em; line-height: 1; font-size: clamp(1.7rem, 2.8vw, 2.3rem); }
+    .h2 em { color: var(--rose); }
+    .row { display: flex; justify-content: space-between; align-items: baseline; background: var(--night); color: var(--glow); border-radius: 12px; padding: 12px 16px; }
+    .row b { font-weight: 700; text-transform: uppercase; font-size: .95rem; }
+    .row span { color: rgba(255, 230, 196, .65); }
+    .quote { margin: 0; background: #f3d6de; border-radius: 12px; padding: 14px 18px; line-height: 1.2; }
+
+    /* every italic on the sheet uses the option's font */
+    em, .label, .row span, .quote { font-family: var(--acc); font-style: italic; font-weight: var(--acc-wght, 400); font-variation-settings: var(--acc-vs, normal); text-transform: none; letter-spacing: 0; }
+    .h1 em, .h2 em { font-size: var(--acc-scale, 1em); }
+    .label { font-size: var(--acc-label, 1.2rem); }
+    .row span { font-size: var(--acc-small, 1.05rem); }
+    .quote { font-size: var(--acc-quote, 1.35rem); }
+
+    .now   { --acc: "Instrument Serif"; --acc-scale: 1.12em; --acc-label: 1.35rem; --acc-small: 1.15rem; --acc-quote: 1.6rem; }
+    .fraunces { --acc: "Fraunces"; --acc-vs: "opsz" 72, "SOFT" 100; --acc-scale: 1em; --acc-label: 1.15rem; --acc-small: 1rem; --acc-quote: 1.3rem; }
+    .dmserif  { --acc: "DM Serif Display"; --acc-scale: 1em; --acc-label: 1.15rem; --acc-small: 1rem; --acc-quote: 1.3rem; }
+    .lora     { --acc: "Lora"; --acc-wght: 500; --acc-scale: .98em; --acc-label: 1.1rem; --acc-small: .98rem; --acc-quote: 1.25rem; }
+    .playfair { --acc: "Playfair Display"; --acc-wght: 500; --acc-scale: 1em; --acc-label: 1.15rem; --acc-small: 1rem; --acc-quote: 1.3rem; }
+
+    @media (max-width: 860px) { .sheet { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+
+  <div class="intro">
+    <h1>Swiftt · italic options</h1>
+    <p>Bricolage Grotesque stays for everything else. Only the italic changes, in the headline accents, the section labels, the menu notes and the quotes. The first sheet is what's on the site now, for comparison.</p>
+  </div>
+
+  <template id="specimen">
+    <div class="sheet">
+      <div class="hero"><p class="h1">Good coffee, <em>swiftly.</em></p></div>
+      <div class="page">
+        <p class="label">Our story</p>
+        <p class="h2">Eleven years. <em>Ten feet.</em></p>
+        <div class="row"><b>Cold drip</b><span>Slow and smooth</span></div>
+        <p class="quote">“Amazing coffee, even better crew!”</p>
+      </div>
+    </div>
+  </template>
+
+  <section class="opt now">
+    <div class="opt-head"><h2>Now · Instrument Serif</h2></div>
+    <p class="opt-note">The current italic. It's narrow, with tall letters.</p>
+  </section>
+
+  <section class="opt fraunces">
+    <div class="opt-head"><h2>1 · Fraunces</h2><span class="tag">Recommended</span></div>
+    <p class="opt-note">Wider and shorter, with soft rounded ends. It's warm and a little playful, so it suits the shack and sits comfortably beside Bricolage.</p>
+  </section>
+
+  <section class="opt dmserif">
+    <div class="opt-head"><h2>2 · DM Serif Display</h2></div>
+    <p class="opt-note">Chunky and confident, about as heavy as the headings. It's bold, with less contrast between the two fonts.</p>
+  </section>
+
+  <section class="opt lora">
+    <div class="opt-head"><h2>3 · Lora</h2></div>
+    <p class="opt-note">A friendly, rounded italic that looks a bit like handwriting. It's the most relaxed and easy to read of the four.</p>
+  </section>
+
+  <section class="opt playfair">
+    <div class="opt-head"><h2>4 · Playfair Display</h2></div>
+    <p class="opt-note">Elegant, with crisp thick and thin strokes. It's the dressiest option, a little more boutique.</p>
+  </section>
+
+  <script>
+    const tpl = document.getElementById("specimen");
+    document.querySelectorAll(".opt").forEach((opt) => opt.appendChild(tpl.content.cloneNode(true)));
+  </script>
+</body>
+</html>

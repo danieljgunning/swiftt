@@ -25,7 +25,7 @@
 
   --display: "Bricolage Grotesque", system-ui, sans-serif;
   --body: "Bricolage Grotesque", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --serif: "Instrument Serif", Georgia, serif;
+  --serif: "Playfair Display", Georgia, serif;
 
   --wrap: 1120px;
   --land: clamp(48px, 8vh, 84px);
@@ -56,10 +56,10 @@ h1, h2 {
 h1 em, h2 em {
   font-family: var(--serif);
   font-style: italic;
-  font-weight: 400;
+  font-weight: 500;
   text-transform: none;
   letter-spacing: 0;
-  font-size: 1.12em;
+  font-size: 1em;
 }
 h2 { font-size: clamp(2.2rem, 5vw, 3.8rem); margin-bottom: .55em; }
 h2 em { color: var(--rose); white-space: nowrap; }
@@ -68,8 +68,8 @@ h2 em { color: var(--rose); white-space: nowrap; }
 .section { padding: clamp(80px, 10vw, 140px) 0; }
 
 .kicker {
-  font-family: var(--serif); font-style: italic; font-weight: 400;
-  font-size: 1.35rem; line-height: 1.2; color: var(--coral); margin-bottom: .5em;
+  font-family: var(--serif); font-style: italic; font-weight: 500;
+  font-size: 1.15rem; line-height: 1.2; color: var(--coral); margin-bottom: .5em;
 }
 
 /* ---------- buttons ---------- */
@@ -199,7 +199,7 @@ h2 em { color: var(--rose); white-space: nowrap; }
 .board { list-style: none; margin: 1.5em 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 0 56px; }
 .board li { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 22px 0; border-bottom: 1px solid rgba(255, 230, 196, .16); }
 .board h3 { font-family: var(--display); font-weight: 700; text-transform: uppercase; font-size: clamp(1rem, 1.6vw, 1.2rem); }
-.board p { color: rgba(255, 230, 196, .6); font-family: var(--serif); font-style: italic; font-size: 1.15rem; white-space: nowrap; }
+.board p { color: rgba(255, 230, 196, .6); font-family: var(--serif); font-style: italic; font-weight: 500; font-size: 1rem; white-space: nowrap; }
 .board-note { margin-top: 2em; color: rgba(255, 230, 196, .6); font-size: .95rem; }
 
 /* ---------- reviews ---------- */
@@ -212,7 +212,7 @@ h2 em { color: var(--rose); white-space: nowrap; }
 .quote:nth-child(1) { background: #fde3d3; }
 .quote:nth-child(2) { background: #f3d6de; }
 .quote:nth-child(3) { background: #e3d9ec; }
-.quote blockquote { margin: 0; font-family: var(--serif); font-style: italic; font-size: clamp(1.45rem, 2.2vw, 1.75rem); line-height: 1.15; }
+.quote blockquote { margin: 0; font-family: var(--serif); font-style: italic; font-weight: 500; font-size: clamp(1.25rem, 1.9vw, 1.5rem); line-height: 1.25; }
 .quote figcaption { font-size: .9rem; color: var(--muted); }
 
 /* ---------- visit ---------- */
