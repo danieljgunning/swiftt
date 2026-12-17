@@ -22,6 +22,7 @@ Marketing site for **Swiftt** (also "Swiftt Coffee"), a grab-and-go specialty es
   - **Bricolage Grotesque** is for everything structural: headings in heavy uppercase (h1, h2, step and menu titles), body text, buttons, numbers and the address.
   - **Playfair Display italic** (weight 500) is for every accent word in a heading, the small section labels (`.kicker`, e.g. *Our story*), the menu descriptions and the review quotes. The user rejected Instrument Serif as too tall.
   - Don't add a third font, tracked or spaced-out small capitals, or `font-stretch`.
+- **Font loading** is an `@import` at the top of `css/styles.css`, next to the `font-family` names, not a `<link>` in `index.html`. Before this, a cached old page paired with a new stylesheet made Playfair fall back to Georgia on the live site. The stylesheet and script links in `index.html` carry a version (`?v=...`). **Bump it whenever CSS or JS changes**, so browsers fetch the page and its stylesheet together (GitHub Pages caches files for 10 minutes).
 - `font-options.html`: a mockup page, not linked from the site, comparing four type systems. Option D (Bricolage Grotesque + an italic serif) was chosen.
 - `accent-options.html`: a mockup page, not linked from the site, comparing italic fonts. **Playfair Display was chosen and is applied.** Every italic comes from `--serif` in `:root`.
 - Local preview: `python -m http.server 5173` (also set up in `.claude/launch.json` as `site`).
@@ -53,4 +54,4 @@ Marketing site for **Swiftt** (also "Swiftt Coffee"), a grab-and-go specialty es
 - **Story**: it uses Jasmine's name and her age when she started (23). Check she's happy with both.
 - **Christmas dates**: check they're for the 2026–27 break.
 - **Map**: the Google Maps embed searches the street address. Swap in the place's embed URL if they have a Google Business listing.
-- No domain or hosting yet. The code is on GitHub at https://github.com/danieljgunning/swiftt (branch `main`).
+- No custom domain yet. The code is on GitHub at https://github.com/danieljgunning/swiftt (branch `main`), and the site is live on GitHub Pages at https://danieljgunning.github.io/swiftt/.

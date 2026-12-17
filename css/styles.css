@@ -1,3 +1,6 @@
+/* Fonts load here, next to the font names below, so they can never get out of step. */
+@import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&family=Playfair+Display:ital,wght@1,400..700&display=swap");
+
 /* =========================================================
    Swiftt Coffee
    One palette, taken from the hero sunset. Tokens first,
