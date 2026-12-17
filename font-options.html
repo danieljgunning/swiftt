@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Swiftt · Font options</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Instrument+Serif:ital@0;1&family=Unbounded:wght@400..900&family=Fraunces:ital,opsz,wght@0,9..144,300..800;1,9..144,300..800&family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&display=swap" rel="stylesheet">
+  <style>
+    /* Mockup page only: compares type systems for the Swiftt site.
+       Every option uses the site's sunset palette and the same content. */
+    :root {
+      --night: #1b1d38; --indigo: #2a2b52; --plum: #5c4878; --rose: #b0667f;
+      --coral: #e9876b; --peach: #f2a47e; --apricot: #ffc17f; --glow: #ffe6c4;
+      --blush: #fbf1ea; --shell: #f5e4da; --ink: #221f3f; --muted: #7a6a80;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #efe2d8; color: var(--ink); font-family: system-ui, sans-serif; }
+    .intro { max-width: 1180px; margin: 0 auto; padding: 56px 24px 8px; }
+    .intro h1 { font: 800 1.6rem/1.1 "Archivo", sans-serif; font-stretch: 125%; text-transform: uppercase; margin: 0 0 8px; }
+    .intro p { margin: 0; color: var(--muted); max-width: 46em; }
+
+    .opt { max-width: 1180px; margin: 40px auto; padding: 0 24px; }
+    .opt-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 16px; margin-bottom: 14px; }
+    .opt-head h2 { margin: 0; font: 700 1.05rem "Archivo", sans-serif; font-stretch: 112%; }
+    .opt-head .fonts { font: 500 .85rem "Archivo", sans-serif; color: var(--muted); }
+    .opt-head .pick { font: 700 .7rem "Archivo", sans-serif; letter-spacing: .12em; text-transform: uppercase; background: var(--ink); color: var(--glow); padding: 4px 10px; border-radius: 99px; }
+    .opt-note { margin: 0 0 16px; color: var(--muted); font: 400 .92rem/1.5 "Archivo", sans-serif; max-width: 60em; }
+
+    .sheet { display: grid; grid-template-columns: 1fr 1fr; border-radius: 26px; overflow: hidden; box-shadow: 0 30px 60px -40px rgba(92, 72, 120, .7); }
+
+    /* ---- mini hero ---- */
+    .mini-hero {
+      position: relative; padding: 48px 40px 150px; color: var(--glow); overflow: hidden;
+      background: linear-gradient(180deg, #171a33 0%, var(--indigo) 26%, var(--plum) 50%, var(--rose) 70%, #ee8c66 86%, var(--apricot) 100%);
+    }
+    .mini-hero::before { content: ""; position: absolute; width: 150px; height: 150px; right: 120px; bottom: 50px; border-radius: 50%; background: radial-gradient(circle, #ffe7b8 0 38%, #ffb98a 58%, transparent 71%); }
+    .mini-hero::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 70px; background: #3b3152; clip-path: polygon(0 40%, 30% 20%, 60% 35%, 100% 10%, 100% 100%, 0 100%); }
+    .mini-hero img { position: absolute; right: 28px; bottom: 22px; width: 150px; z-index: 1; }
+    .mini-hero > * { position: relative; z-index: 2; }
+    .pill { display: inline-block; padding: 4px 12px; border-radius: 99px; border: 1px solid rgba(255, 230, 196, .25); background: rgba(255, 230, 196, .08); font-size: .78rem; margin-bottom: 22px; }
+    .h1 { margin: 0 0 16px; font-size: clamp(2.4rem, 4.6vw, 3.6rem); line-height: 1; }
+    .h1 em { color: var(--apricot); }
+    .lede { margin: 0 0 24px; max-width: 24em; color: rgba(255, 230, 196, .85); }
+    .btn { display: inline-block; padding: .85em 1.5em; border-radius: 99px; background: linear-gradient(135deg, var(--apricot), var(--peach)); color: var(--night); text-decoration: none; font-size: .9rem; }
+
+    /* ---- mini page ---- */
+    .mini-page { background: var(--blush); padding: 40px; display: flex; flex-direction: column; gap: 22px; }
+    .label { margin: 0; color: var(--coral); }
+    .h2 { margin: 0; font-size: clamp(1.8rem, 3vw, 2.4rem); line-height: 1; }
+    .h2 em { color: var(--rose); }
+    .body { margin: 0; color: var(--muted); max-width: 30em; }
+    .cards { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .card { background: #fff8f3; border-radius: 16px; padding: 16px 18px; }
+    .card .h3 { margin: 0 0 2px; font-size: 1rem; }
+    .card p:not(.h3) { margin: 0; color: var(--muted); font-size: .92rem; }
+    .menu-strip { background: linear-gradient(135deg, var(--night), var(--indigo)); color: var(--glow); border-radius: 16px; padding: 6px 18px; }
+    .menu-row { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 10px 0; }
+    .menu-row + .menu-row { border-top: 1px solid rgba(255, 230, 196, .16); }
+    .menu-row .h3 { margin: 0; font-size: .98rem; }
+    .menu-row span { color: rgba(255, 230, 196, .65); font-size: .95rem; }
+    .quote { background: #f3d6de; border-radius: 16px; padding: 18px 20px; }
+    .quote p { margin: 0 0 8px; font-size: 1.35rem; line-height: 1.2; }
+    .quote small { color: var(--muted); font-size: .78rem; }
+    .stats { display: flex; gap: 30px; }
+    .stats b { display: block; font-size: 1.8rem; line-height: 1; color: var(--plum); }
+    .stats small { color: var(--muted); font-size: .78rem; }
+    .opt .sheet .stats b { text-transform: none; }
+
+    /* =========================================================
+       OPTION A: The hero, everywhere
+       Archivo Expanded for every heading, title, button and number.
+       Instrument Serif italic for every accent and label.
+       Body in Archivo, slightly widened to sit with the headings.
+       ========================================================= */
+    .a .h1, .a .h2, .a .h3, .a .stats b { font-family: "Archivo"; font-stretch: 125%; font-weight: 800; text-transform: uppercase; letter-spacing: -.01em; }
+    .a .h3 { font-weight: 750; letter-spacing: 0; }
+    .a em, .a .label, .a .menu-row span, .a .quote p { font-family: "Instrument Serif"; font-style: italic; font-weight: 400; text-transform: none; font-stretch: 100%; letter-spacing: 0; }
+    .a .h1 em, .a .h2 em { font-size: 1.12em; }
+    .a .label { font-size: 1.25rem; }
+    .a .body, .a .lede, .a .card p:not(.h3), .a .pill, .a .quote small, .a .stats small { font-family: "Archivo"; font-stretch: 110%; }
+    .a .btn { font-family: "Archivo"; font-stretch: 115%; font-weight: 700; }
+
+    /* =========================================================
+       OPTION B: Editorial
+       Archivo Expanded for headings and buttons only.
+       Instrument Serif for everything you read: body, labels, quotes.
+       ========================================================= */
+    .b .h1, .b .h2, .b .h3, .b .stats b { font-family: "Archivo"; font-stretch: 125%; font-weight: 800; text-transform: uppercase; letter-spacing: -.01em; }
+    .b .h3 { font-weight: 750; letter-spacing: 0; }
+    .b em { font-family: "Instrument Serif"; font-style: italic; font-weight: 400; text-transform: none; font-stretch: 100%; letter-spacing: 0; font-size: 1.12em; }
+    .b .body, .b .lede, .b .card p:not(.h3), .b .pill, .b .label, .b .menu-row span, .b .quote p, .b .quote small, .b .stats small { font-family: "Instrument Serif"; }
+    .b .body, .b .lede { font-size: 1.3rem; line-height: 1.35; }
+    .b .card p:not(.h3), .b .menu-row span { font-size: 1.1rem; font-style: italic; }
+    .b .label { font-size: 1.25rem; font-style: italic; }
+    .b .quote p { font-style: italic; }
+    .b .pill, .b .quote small, .b .stats small { font-size: .95rem; }
+    .b .btn { font-family: "Archivo"; font-stretch: 115%; font-weight: 700; }
+
+    /* =========================================================
+       OPTION C: Warm & rounded
+       Unbounded for headings (rounder, friendlier than Archivo).
+       Fraunces for accents and body: a soft, warm serif.
+       ========================================================= */
+    .c .h1, .c .h2, .c .h3, .c .stats b { font-family: "Unbounded"; font-weight: 700; text-transform: uppercase; letter-spacing: -.02em; }
+    .c .h3 { font-weight: 600; letter-spacing: 0; font-size: .9rem; }
+    .c .menu-row .h3 { font-size: .85rem; }
+    .c em, .c .label, .c .menu-row span, .c .quote p { font-family: "Fraunces"; font-style: italic; font-weight: 400; text-transform: none; letter-spacing: 0; font-variation-settings: "opsz" 144, "SOFT" 100; }
+    .c .h1 em, .c .h2 em { font-size: 1.08em; }
+    .c .label { font-size: 1.2rem; }
+    .c .body, .c .lede, .c .card p:not(.h3), .c .pill, .c .quote small, .c .stats small { font-family: "Fraunces"; font-variation-settings: "opsz" 14; }
+    .c .body, .c .lede { font-size: 1.08rem; }
+    .c .btn { font-family: "Unbounded"; font-weight: 600; font-size: .82rem; }
+
+    /* =========================================================
+       OPTION D: Friendly grotesk
+       Bricolage Grotesque for headings and body: chunky, a bit hand-made.
+       Instrument Serif italic for accents, as in the hero.
+       ========================================================= */
+    .d .h1, .d .h2, .d .h3, .d .stats b { font-family: "Bricolage Grotesque"; font-weight: 800; text-transform: uppercase; letter-spacing: -.02em; font-variation-settings: "opsz" 96; }
+    .d .h3 { font-weight: 700; letter-spacing: 0; font-variation-settings: "opsz" 24; }
+    .d em, .d .label, .d .menu-row span, .d .quote p { font-family: "Instrument Serif"; font-style: italic; font-weight: 400; text-transform: none; letter-spacing: 0; }
+    .d .h1 em, .d .h2 em { font-size: 1.12em; }
+    .d .label { font-size: 1.25rem; }
+    .d .body, .d .lede, .d .card p:not(.h3), .d .pill, .d .quote small, .d .stats small { font-family: "Bricolage Grotesque"; font-variation-settings: "opsz" 14; }
+    .d .btn { font-family: "Bricolage Grotesque"; font-weight: 700; }
+
+    @media (max-width: 860px) { .sheet { grid-template-columns: 1fr; } .cards { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+
+  <div class="intro">
+    <h1>Swiftt · font options</h1>
+    <p>Each option keeps the hero's look: a heavy, wide uppercase headline with an italic serif accent. Each one uses only two typefaces, with the same rule for every part of the page. The colours and words are the same in all four.</p>
+  </div>
+
+  <!-- Each option repeats the same markup; only the class on .opt changes. -->
+  <template id="specimen">
+    <div class="sheet">
+      <div class="mini-hero">
+        <span class="pill">Open now · until 12pm</span>
+        <p class="h1">Good coffee, <em>swiftly.</em></p>
+        <p class="lede">Specialty coffee from a little container in Coffs Harbour. Text ahead and it's ready when you pull up.</p>
+        <a class="btn" href="#">Text 0411 170 428</a>
+        <img src="assets/emblem.svg" alt="">
+      </div>
+      <div class="mini-page">
+        <p class="label">Our story</p>
+        <p class="h2">Eleven years. <em>Ten feet.</em></p>
+        <p class="body">Jasmine started Swiftt with a big coffee cart when she was 23. Eleven years on, it's a little shipping container on Orlando Street, lined with timber and strung with warm lights.</p>
+        <div class="stats"><div><b>11</b><small>Years</small></div><div><b>10ft</b><small>Container</small></div><div><b>200+</b><small>Coffees a day</small></div></div>
+        <div class="cards">
+          <div class="card"><p class="h3">Text your order</p><p>0411 170 428</p></div>
+          <div class="card"><p class="h3">Pull up</p><p>We'll spot your car.</p></div>
+        </div>
+        <div class="menu-strip">
+          <div class="menu-row"><p class="h3">Cold drip</p><span>Slow and smooth</span></div>
+          <div class="menu-row"><p class="h3">Salted caramel cold foam</p><span>Over cold drip</span></div>
+        </div>
+        <div class="quote"><p>“Amazing coffee, even better crew!”</p><small>James S.</small></div>
+      </div>
+    </div>
+  </template>
+
+  <section class="opt a">
+    <div class="opt-head"><h2>A · The hero, everywhere</h2><span class="fonts">Archivo Expanded + Instrument Serif</span><span class="pick">Closest to now</span></div>
+    <p class="opt-note">The two fonts from the headline, with strict jobs. Archivo Expanded is for every heading, title, button and number. Instrument Serif italic is for every accent and label, so the small spaced-out capitals go. Body text is Archivo, slightly widened so it sits with the headings.</p>
+  </section>
+
+  <section class="opt b">
+    <div class="opt-head"><h2>B · Editorial</h2><span class="fonts">Archivo Expanded + Instrument Serif</span></div>
+    <p class="opt-note">The same two fonts, but everything you read is in Instrument Serif. The bold Archivo is kept for headings and buttons. It feels calmer and more like a magazine.</p>
+  </section>
+
+  <section class="opt c">
+    <div class="opt-head"><h2>C · Warm &amp; rounded</h2><span class="fonts">Unbounded + Fraunces</span></div>
+    <p class="opt-note">A softer pair. Unbounded is wide like Archivo but has rounder corners. Fraunces is a warm serif for the italics and the body. It feels friendly and cosy, a little less sharp than the hero now.</p>
+  </section>
+
+  <section class="opt d">
+    <div class="opt-head"><h2>D · Friendly grotesk</h2><span class="fonts">Bricolage Grotesque + Instrument Serif</span></div>
+    <p class="opt-note">Bricolage Grotesque is chunky and slightly hand-made, and does both the headings and the body. The hero's italic serif stays for the accents. It feels casual and local, like a chalkboard sign done neatly.</p>
+  </section>
+
+  <script>
+    // Fill every option with the same specimen markup.
+    const tpl = document.getElementById("specimen");
+    document.querySelectorAll(".opt").forEach((opt) => opt.appendChild(tpl.content.cloneNode(true)));
+  </script>
+</body>
+</html>
